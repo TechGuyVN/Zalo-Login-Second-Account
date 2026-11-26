@@ -1,0 +1,54 @@
+{
+  "name": "zalo-web-desktop",
+  "productName": "Zalo Web Desktop",
+  "version": "1.0.0",
+  "description": "Zalo cho máy tính",
+  "author": "Zalo Web Desktop",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "Zalo.Desktop",
+    "productName": "Zalo Web Desktop",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "assets/zalo.ico",
+      "executableName": "Zalo"
+    },
+    "nsis": {
+      "artifactName": "Zalo-Setup.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zalo",
+      "uninstallDisplayName": "Zalo",
+      "installerIcon": "assets/zalo.ico",
+      "uninstallerIcon": "assets/zalo.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Zalo.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "allowScripts": {
+    "electron@39.8.10": true
+  }
+}
